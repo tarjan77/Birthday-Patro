@@ -1,0 +1,288 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PublicHeader from "../components/PublicHeader.astro";
+import PublicFooter from "../components/PublicFooter.astro";
+export function getStaticPaths() {
+  return ["about", "help", "privacy", "terms", "contact"].map((page) => ({
+    params: { page },
+  }));
+}
+const page = Astro.params.page;
+const titles: Record<string, string> = {
+  about: "A little closer to home",
+  help: "Make every reminder count",
+  privacy: "Your memories belong to you",
+  terms: "Terms of Use",
+  contact: "Let’s make remembering easier",
+};
+---
+
+<Layout title={titles[page!]}>
+  <div class="site-shell">
+    <PublicHeader />
+    <main class="article">
+      <div class="eyebrow">BIRTHDAY PATRO · {page?.toUpperCase()}</div>
+      <h1>{titles[page!]}</h1>
+      {page === "about" && (
+        <>
+          <p>
+            Birthday Patro began with a familiar experience: living away from
+            Nepal, celebrating with a Bikram Sambat calendar, and navigating a
+            world that usually asks for Gregorian dates.
+          </p>
+          <p>
+            A birthday can be easy to forget. It becomes even harder when the
+            calendar you use every day differs from the calendar your family
+            celebrates by. This app brings those two calendars together around
+            the people who matter to you.
+          </p>
+          <h2>Built around personal celebrations</h2>
+          <p>
+            Keep birthdays, anniversaries, and other meaningful events in one
+            place. Choose BS or AD for each celebration, view either calendar,
+            and see the corresponding date alongside it.
+          </p>
+          <h2>A small, focused beginning</h2>
+          <p>
+            The first version supports BS and AD, device storage, backup export,
+            optional cloud accounts, and multiple reminder times. Additional
+            calendars and a native Android app are planned; they are not
+            available in this release.
+          </p>
+          <a href="/app" class="button">
+            Start your calendar
+          </a>
+        </>
+      )}
+      {page === "help" && (
+        <>
+          <p>
+            You can start without an account. Open the calendar, select{" "}
+            <strong>Add event</strong>, and choose the calendar the person
+            celebrates by.
+          </p>
+          <h2>Primary calendar versus celebration calendar</h2>
+          <p>
+            The BS/AD switch changes the month grid and its large date numbers.
+            It never changes an event’s recurrence rule. A BS birthday repeats
+            in BS even when you are viewing AD.
+          </p>
+          <h2>Remembering both birthdays</h2>
+          <p>
+            If someone celebrates a traditional BS birthday and a separate fixed
+            AD birthday, add two clearly named events, one in each calendar. A
+            converted secondary date is another representation of the same day;
+            it is not automatically a second annual observance.
+          </p>
+          <h2>Which dates are supported?</h2>
+          <p>
+            This release accepts BS years 2000–2090 and AD event years
+            1944–2033. The boundaries are deliberately conservative. A missing
+            year is allowed for annual events, so you do not need to know
+            someone’s age. If an annual date is absent in a particular year, the
+            event occurs on the final day of that month. For example, a February
+            29 birthday falls on February 28 in a non-leap year.
+          </p>
+          <h2 id="reminders">Multiple reminders and timezones</h2>
+          <p>
+            Choose reminders a calendar month, a week, a day, or a custom
+            interval before the event. A month is calculated in the event’s
+            calendar and constrained to the target month’s last day if needed.
+            Choose a notification time and timezone for each event; BS events
+            default to Asia/Kathmandu. Your local timezone in settings controls
+            today’s date and the reminder preview.
+          </p>
+          <p>
+            <strong>
+              In this web release, browser notifications work while Birthday
+              Patro is open.
+            </strong>{" "}
+            Permission and browser scheduling can affect delivery. They are not
+            a background push service. Settings offers an ICS calendar export
+            with the next three annual occurrences and their reminder alarms;
+            the receiving calendar controls which alarms it honors. The export
+            is a snapshot, so changes in this app do not update an already
+            imported calendar. Re-export before the three-year window ends.
+          </p>
+          <p>
+            During a daylight-saving clock change, an unavailable local reminder
+            time moves forward by the clock gap; an ambiguous time uses its
+            first occurrence.
+          </p>
+          <h2>Device mode, backups, and offline access</h2>
+          <p>
+            Your events and photos are stored in this browser’s IndexedDB.
+            Clearing site data, private browsing, or device loss may remove
+            them. In Settings, export a JSON backup to a safe place. Importing
+            adds missing event IDs and preserves existing records. After loading
+            the app online once, cached application files allow device-mode
+            access offline.
+          </p>
+          <h2>Accounts and cloud sync</h2>
+          <p>
+            When the installation has cloud accounts enabled, sign up, verify
+            your email, and sign in. Guest records remain separate until you
+            choose to copy them into your account in Settings. Cloud changes
+            need a connection; cached cloud events remain readable offline. Use
+            Refresh from cloud to retrieve updates made on another device.
+            Simultaneous edits of the same event use the last saved version.
+          </p>
+          <h2>Removing data</h2>
+          <p>
+            Delete individual events in their edit form. Guest users can delete
+            all device events in Settings. Signed-in users can{" "}
+            <a href="/delete-account">delete their account and cloud events</a>.
+            Backups and calendar exports you downloaded must be deleted
+            separately.
+          </p>
+        </>
+      )}
+      {page === "privacy" && (
+        <>
+          <p>
+            Last updated: November 26, 2026. This policy describes the current
+            Birthday Patro release. It does not describe advertising or
+            analytics features that have not been enabled.
+          </p>
+          <h2>Information you choose to save</h2>
+          <p>
+            Events may contain names, birthdays or anniversary dates, calendar
+            preferences, timezones, reminder schedules, optional photos, and
+            notes. You should add only information you have permission to store.
+          </p>
+          <h2>Device mode</h2>
+          <p>
+            Without an account, event records and resized photos are stored in
+            your browser’s IndexedDB. Preferences and notification-delivery
+            markers use local storage. The service worker caches application
+            files for offline access. Guest event records are not uploaded by
+            this app.
+          </p>
+          <h2>Optional accounts</h2>
+          <p>
+            If cloud accounts are enabled on this installation, Supabase
+            processes account email, authentication data, and event records that
+            you save or explicitly copy into your account. Photos are stored
+            with the event. Account access is restricted using database
+            row-level security. This is not end-to-end encrypted storage.
+          </p>
+          <h2>Hosting and external requests</h2>
+          <p>
+            The hosting provider may process IP addresses, request information,
+            and operational logs when serving the website. This release loads
+            fonts from Google Fonts, which receives connection information when
+            those fonts are requested. No advertising or analytics SDK is
+            enabled in this release.
+          </p>
+          <h2>Notifications</h2>
+          <p>
+            Browser notification permission is optional. Current reminders are
+            checked on your device while the app is open. Notification text may
+            appear on your lock screen depending on device settings. Exported
+            calendar files are processed by the calendar service you import them
+            into.
+          </p>
+          <h2>Retention, export, and deletion</h2>
+          <p>
+            Device records remain until you delete them or clear site data.
+            Cloud records remain until individual events or the account are
+            deleted. The hosting/database provider may retain limited
+            operational backups according to its configured retention. Export or
+            delete your records in Settings. Account deletion is available at{" "}
+            <a href="/delete-account">Delete account</a>. Downloaded backups and
+            external calendar copies are under your control.
+          </p>
+          <h2>Future advertising</h2>
+          <p>
+            If advertising or analytics is introduced, this policy and
+            applicable consent controls must be updated before those services
+            are activated. No ad-personalization consent is requested in this
+            version.
+          </p>
+          <h2>Questions</h2>
+          <p>
+            Use the support route on our <a href="/contact">Contact page</a>. Do
+            not include private birthdays, photos, passwords, or backup files in
+            a public issue.
+          </p>
+        </>
+      )}
+      {page === "terms" && (
+        <>
+          <p>Last updated: November 26, 2026.</p>
+          <h2>Using Birthday Patro</h2>
+          <p>
+            Birthday Patro helps you organize personal celebrations. You are
+            responsible for the records you enter, keeping your account secure,
+            and respecting other people’s privacy and permissions when adding
+            their information or photos.
+          </p>
+          <h2>Calendar and reminder limitations</h2>
+          <p>
+            Conversions depend on the supported calendar data. Notifications
+            depend on browser permission, connectivity where relevant, device
+            settings, and the app’s documented delivery limits. Verify important
+            dates independently and do not use this app as the sole reminder for
+            medical, legal, financial, or safety-critical obligations.
+          </p>
+          <h2>Your data</h2>
+          <p>
+            You retain your rights in the information you enter. Device-only
+            storage is not a backup. Export your data periodically. Account
+            deletion removes the account’s active cloud records; independently
+            downloaded copies remain your responsibility.
+          </p>
+          <h2>Acceptable use</h2>
+          <p>
+            Do not attempt to access other users’ records, bypass security
+            controls, upload unlawful material, or disrupt the service.
+          </p>
+          <h2>Availability and changes</h2>
+          <p>
+            This is an early release offered as available, subject to applicable
+            law. Features and supported platforms may change. Native Android
+            distribution, background web push, and advertising are not included
+            in this release.
+          </p>
+          <h2>Support</h2>
+          <p>
+            See <a href="/contact">Contact</a> to report a problem. These terms
+            do not limit rights that cannot be excluded under applicable law.
+          </p>
+        </>
+      )}
+      {page === "contact" && (
+        <>
+          <p>
+            Found a confusing date, a missed interaction, or something that
+            would make Birthday Patro more useful? You can report it in the
+            project’s GitHub issue tracker.
+          </p>
+          <a
+            class="button"
+            href="https://github.com/tarjan77/Birthday-Patro/issues"
+          >
+            Open the issue tracker
+          </a>
+          <h2>What to include</h2>
+          <ul>
+            <li>A short description of what you expected and what happened.</li>
+            <li>Your browser or device type.</li>
+            <li>
+              For conversion issues, a non-private example date and the expected
+              calendar result.
+            </li>
+          </ul>
+          <p>
+            <strong>GitHub issues are public.</strong> Do not upload personal
+            event backups, photos, passwords, or private dates. For account
+            deletion, use the{" "}
+            <a href="/delete-account">account deletion page</a> instead of
+            posting personal information.
+          </p>
+        </>
+      )}
+    </main>
+    <PublicFooter />
+  </div>
+</Layout>

@@ -1,0 +1,33 @@
+{
+  "name": "birthday-patro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro check && astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "latest",
+    "@astrojs/sitemap": "latest",
+    "@js-temporal/polyfill": "latest",
+    "@supabase/supabase-js": "latest",
+    "astro": "latest",
+    "idb": "latest",
+    "lucide-react": "latest",
+    "nepali-date-converter": "3.4.2",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}

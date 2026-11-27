@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PublicHeader from "../components/PublicHeader.astro";
+import PublicFooter from "../components/PublicFooter.astro";
+import Auth from "../components/Auth";
+---
+
+<Layout title="Sign in" noindex>
+  <div class="site-shell">
+    <PublicHeader />
+    <main>
+      <Auth client:load />
+    </main>
+    <PublicFooter />
+  </div>
+</Layout>

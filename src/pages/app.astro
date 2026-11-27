@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CalendarApp from "../components/CalendarApp";
+---
+
+<Layout title="Your calendar" noindex>
+  <CalendarApp client:only="react" />
+  <noscript>
+    <p>
+      Please enable JavaScript to use your private calendar.{" "}
+      <a href="/help">Read how Birthday Patro works.</a>
+    </p>
+  </noscript>
+</Layout>

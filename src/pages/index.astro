@@ -1,0 +1,100 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PublicHeader from "../components/PublicHeader.astro";
+import PublicFooter from "../components/PublicFooter.astro";
+---
+
+<Layout title="Remember their day, in their calendar">
+  <div class="site-shell">
+    <PublicHeader />
+    <main>
+      <section class="landing-hero">
+        <div>
+          <div class="eyebrow">ROOTED IN NEPAL. AT HOME EVERYWHERE.</div>
+          <h1>
+            Different calendars.
+            <br />
+            <em>The same love.</em>
+          </h1>
+          <p>
+            Birthdays back home. Anniversaries across the world. Keep the days
+            that matter together, in BS and AD.
+          </p>
+          <div class="hero-actions">
+            <a href="/app" class="button">
+              Start your calendar
+            </a>
+            <a href="/login" class="button secondary">
+              Sign in
+            </a>
+          </div>
+          <small>
+            No account needed. Your first memories stay on your device.
+          </small>
+        </div>
+        <div
+          class="hero-art"
+          aria-label="Illustration of a birthday remembered in two calendars"
+        >
+          <div class="hero-date-card">
+            <small>A DAY TO REMEMBER</small>
+            <b>१०</b>
+            <strong>Mangsir 2083</strong>
+            <p>26 November 2026 · One day, two calendars</p>
+          </div>
+          <div class="hero-mini-event">
+            <span>🎂</span>
+            <div>
+              <strong>Aama’s birthday</strong>
+              <p>A little reminder. A lot of love.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="feature-section">
+        <div class="eyebrow">THOUGHTFUL BY DESIGN</div>
+        <h2>A calendar that understands home.</h2>
+        <div class="feature-grid">
+          <div>
+            <span class="feature-number">◷</span>
+            <h3>Celebrate in their calendar</h3>
+            <p>
+              A BS birthday stays a BS birthday. We calculate its AD date each
+              year, so the celebration follows the calendar your family uses.
+            </p>
+          </div>
+          <div>
+            <span class="feature-number">♡</span>
+            <h3>Remember more than a date</h3>
+            <p>
+              Keep a photo, a gift idea, and multiple reminder times together.
+              Birthdays, anniversaries, or a little tradition of your own.
+            </p>
+          </div>
+          <div>
+            <span class="feature-number">⌂</span>
+            <h3>Start right where you are</h3>
+            <p>
+              Use it on your device without an account. Export a backup whenever
+              you like, and optionally connect an account for cloud sync.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="feature-section">
+        <h2>Why converting a birthday once isn’t enough</h2>
+        <p style="max-width:720px;line-height:1.8;color:var(--muted)">
+          A birth date is one moment in time. An annual birthday is a rule:
+          repeat this month and day in the calendar you celebrate by. Because BS
+          and AD months do not line up exactly, the corresponding AD date can
+          change from year to year. Birthday Patro keeps that rule with each
+          event, independently of the calendar you’re viewing.
+        </p>
+        <a class="text-button" href="/help">
+          Read the calendar and reminder guide
+        </a>
+      </section>
+    </main>
+    <PublicFooter />
+  </div>
+</Layout>
